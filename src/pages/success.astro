@@ -1,30 +1,36 @@
 ---
+import SimpleLayout from "../layouts/SimpleLayout.astro";
 ---
+
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>Karelis Vera</title>
+        <title>Message sent</title>
     </head>
 
-    <body>
-        <main class="min-h-screen flex items-center justify-center px-6">
+    <body class="bg-background-light dark:bg-background-dark">
+
+    <SimpleLayout>
+    <main class="min-h-screen flex items-center justify-center px-6 bg-background-light dark:bg-background-dark">
         <div class="max-w-md text-center flex flex-col gap-4">
-            <h1 class="text-3xl font-black text-[#701a75]">
+        <h1 class="text-3xl font-black text-[#701a75]">
             Message sent ✨
-            </h1>
+        </h1>
 
-            <p class="text-text-light/80 dark:text-text-dark/80">
+        <p class="text-text-light/80 dark:text-text-dark/80">
             Thanks for reaching out. I’ll get back to you as soon as possible.
-            </p>
+        </p>
 
-            <a
+        <a
             href="/"
             class="inline-flex justify-center rounded-lg bg-[#701a75] px-6 py-3 text-white font-bold hover:bg-[#96269c] transition"
-            >
-            Back to home
-            </a>
+        >
+            Back to my site
+        </a>
         </div>
-        </main>
+    </main>
+    </SimpleLayout>
+
     </body>
 </html>
