@@ -1,0 +1,27 @@
+---
+import '../styles/global.css'; 
+import Navbar from '../components/Navbar.astro';
+import Projects from '../components/Projects.astro';
+import Contact from '../components/Contact.astro';
+---
+
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Karelis Vera</title>
+    </head>
+    <body class="bg-gray-100 dark:text-[#200221">
+    
+        <Navbar />
+        <slot />
+        <Projects />
+        <Contact />
+        
+        <footer class="bg-white  text-[#701a75] p-4 mt-8 text-center">
+        &copy; 2025 Karelis Vera
+        </footer>
+    </body>
+</html>
+
+

@@ -1,0 +1,47 @@
+---
+// 1. Define las habilidades en una estructura de datos
+const skillCategories = [
+    { 
+    title: "Languages & Frameworks",
+    skills: ["JavaScript", "HTML5", "CSS3", "React", "Node.js", "Tailwind CSS"]
+    },
+    {
+    title: "Tools & Platforms",
+    skills: ["Git & GitHub", "Figma", "VS Code", "Webpack"]
+    }
+];
+
+// Define los colores personalizados que usabas en las clases (simulando primary y secondary)
+// Asegúrate de que estos colores estén definidos en tu archivo tailwind.config.cjs
+const chipClasses = "rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-300 " +
+                    "bg-secondary/30 text-primary dark:bg-primary/20 dark:text-secondary";
+
+const sectionId = "skills";
+---
+
+<div class="max-w-4xl mx-auto px-4"> 
+    <section id={sectionId} class="scroll-mt-20">
+        
+        <h2 class="text-[22px] font-bold leading-tight tracking-[-0.015em] pb-5 pt-5">
+            Skills
+        </h2>
+        
+        <div class="flex flex-col gap-8">
+            {skillCategories.map(category => (
+                <div>
+                    <h3 class="font-bold text-lg mb-4">
+                        {category.title}
+                    </h3>
+                    
+                    <div class="flex flex-wrap gap-3">
+                        {category.skills.map(skill => (
+                            <span class={chipClasses}>
+                                {skill}
+                            </span>
+                        ))}
+                    </div>
+                </div>
+            ))}
+        </div>
+    </section>
+</div>

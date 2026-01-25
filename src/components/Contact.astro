@@ -1,0 +1,152 @@
+---
+// Define los datos de contacto y el contenido de la sección
+const contactInfo = [
+    {
+        title: "Email",
+        value: "contactokarelisve@gmail.com",
+        href: "mailto:contactokarelisve@gmail.com",
+    },
+    {
+        title: "LinkedIn",
+        value: "https://www.linkedin.com/in/karelisvera/",
+        href: "https://www.linkedin.com/in/karelisvera/"
+    },
+    {
+        title: "GitHub",
+        value: "https://github.com/Karelisve",
+        href: "https://github.com/Karelisve"
+    },
+];
+---
+
+<main class="flex-grow py-12 md:py-20 px-4 sm:px-10">
+    <div class="layout-content-container max-w-5xl mx-auto flex flex-col gap-8">
+
+        <div class="flex flex-wrap justify-between gap-6">
+        <div class="flex flex-col gap-4 max-w-lg">
+            <p class="text-4xl md:text-5xl text-[#701a75] font-black leading-tight tracking-[-0.033em]">
+            Let’s work together
+            </p>
+            <p class="text-text-light/80 dark:text-text-dark/80 text-base leading-normal">
+            I'd love to hear from you. Have an idea, a project, or just want to say hi?  
+            Send me a message and I’ll get back to you soon.
+            </p>
+        </div>
+        </div>
+
+        <div class="mt-12 md:mt-16 grid grid-cols-1 lg:grid-cols-5 gap-16">
+        <div class="lg:col-span-3">
+
+            <form
+            name="contact"
+            method="POST"
+            action="/success"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            class="flex flex-col gap-6"
+            >
+            <input type="hidden" name="form-name" value="contact" />
+            <input type="hidden" name="bot-field" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <label class="flex flex-col w-full">
+                <p class="text-base font-medium pb-2">Name</p>
+                <input
+                    class="form-input flex w-full rounded-lg bg-background-light dark:bg-background-dark
+                        border border-subtle-gray dark:border-subtle-gray-dark
+                        focus:border-primary focus:ring-2 focus:ring-primary/20
+                        h-12 p-3 text-base"
+                    type="text"
+                    name="name"
+                    placeholder="Your name"
+                    autocomplete="name"
+                    aria-label="Your name"
+                    required
+                />
+                </label>
+
+                <label class="flex flex-col w-full">
+                <p class="text-base font-medium pb-2">Email</p>
+                <input
+                    class="form-input flex w-full rounded-lg bg-background-light dark:bg-background-dark
+                        border border-subtle-gray dark:border-subtle-gray-dark
+                        focus:border-primary focus:ring-2 focus:ring-primary/20
+                        h-12 p-3 text-base"
+                    type="email"
+                    name="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    aria-label="Your email"
+                    required
+                />
+                </label>
+            </div>
+
+            <label class="flex flex-col w-full">
+                <p class="text-base font-medium pb-2">Subject</p>
+                <input
+                class="form-input flex w-full rounded-lg bg-background-light dark:bg-background-dark
+                        border border-subtle-gray dark:border-subtle-gray-dark
+                        focus:border-primary focus:ring-2 focus:ring-primary/20
+                        h-12 p-3 text-base"
+                type="text"
+                name="subject"
+                placeholder="Project idea, collaboration, feedback…"
+                aria-label="Message subject"
+                required
+                />
+            </label>
+
+            <label class="flex flex-col w-full">
+                <p class="text-base font-medium pb-2">Message</p>
+                <textarea
+                class="form-textarea flex w-full rounded-lg bg-background-light dark:bg-background-dark
+                        border border-subtle-gray dark:border-subtle-gray-dark
+                        focus:border-primary focus:ring-2 focus:ring-primary/20
+                        min-h-[120px] p-3 text-base resize-y"
+                name="message"
+                placeholder="Tell me a bit about what you’re looking for…"
+                aria-label="Your message"
+                required
+                ></textarea>
+            </label>
+
+            <!-- BUTTON WITH MICRO-UX -->
+            <button
+                type="submit"
+                class="group relative flex h-12 max-w-[480px] items-center justify-center rounded-lg
+                    bg-[#701a75] px-6 text-white font-bold transition hover:bg-[#96269c]"
+            >
+                <span class="group-active:opacity-0">Send message</span>
+                <span class="absolute opacity-0 group-active:opacity-100">
+                Sending…
+                </span>
+            </button>
+
+            <p class="text-sm text-text-light/60 dark:text-text-dark/60">
+                I usually reply within 24–48 hours.
+            </p>
+            </form>
+        </div>
+
+        <div class="lg:col-span-2">
+            <div class="flex flex-col gap-8">
+            {contactInfo.map(item => (
+                <div class="flex items-center gap-4">
+                <div class="flex flex-col">
+                    <h3 class="text-lg font-bold text-[#701a75]">{item.title}</h3>
+                    <a
+                    target="_blank"
+                    href={item.href}
+                    class="text-text-light/80 dark:text-text-dark/80 hover:text-primary transition-colors"
+                    >
+                    {item.value}
+                    </a>
+                </div>
+                </div>
+            ))}
+            </div>
+        </div>
+        </div>
+    </div>
+</main>

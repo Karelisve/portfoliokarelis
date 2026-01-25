@@ -1,0 +1,94 @@
+---
+const projects = [
+    {
+        title: "Potus Store",
+        description: "Developed a responsive front-end site using HTML, CSS, SASS y Bootstrap",
+        tags: ["HTML", "CSS", "Bootstrap"],
+        image: "/assets/potus.png",
+        alt: "Screenshot of an e-commerce analytics dashboard with graphs and charts.",
+        buttonText: "View website",
+        buttonLink: "https://potustienda.netlify.app/",
+        repoText: "Repository",
+        repoLink: "https://github.com/Karelisve/Proyectofinal-potustore"
+    },
+    {
+        title: "Mobile Banking App Redesign",
+        description: "Led the UI/UX redesign for a mobile banking application, focusing on user-centric design principles.",
+        tags: ["Figma", "User Research"],
+        image: "https://lh3.googleusercontent.com/aida-public/AB6AXuA1XZgXPI0djPDtsJWOUYWD9-MjhX2yqvG7vRpX2bIKgPhJKx_yzmg885FmWUGmAHsvEjpDUr5-nXc3vleeEAj_ITPncYNyNm3RjzHB6uX5NArSrgmwADN_A_I9ajH0ddaigJywXvXMSneDzHDvYyWlucN80hFGI6rXhEeJyLQg9b0cOSOlbCe_SrV_lrJv0uM7Bz6bx_mPlad8ay0SShdeedWOpPsOZlC5pFWl-65TQW9ylc2gxdC6pELRrAsVUgVRggtmZBfXkyE1",
+        alt: "Mockup of a mobile banking app displayed on a smartphone screen.",
+        buttonText: "View Case Study",
+        buttonIcon: "arrow_forward",
+        buttonLink: "#case-study-2",
+    },
+    {
+        title: "Personal Blog Platform",
+        description: "Built a full-stack personal blogging platform with a custom CMS and modern tech stack.",
+        tags: ["React", "Node.js"],
+        image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDVgAD6xPUA230XzgUK1MwJ9DWSX3jN9SpD3b90Shsw-JK1ww7ZamIPz1Bz2PHMjcN4zFJZlciy_7zvYTbORG4TpWtTAdnetD0cGdfewSSg4AmXtXSN5DAuoeQRGdA1-oXLoqey2KQ7fNUHuPfrryZC47X93ziZ8PevE9kjX1D9OiqPPCofM7tXck0CbcwtPpMJVKLmZZzKfMWDiGG-Aphz2ErBB3Jay3gKe7As8OCHFCqOY2A4VQiKyW6FqaptTxszGwSwnwfCVXkG",
+        alt: "Screenshot of a clean and minimalist personal blog website.",
+        buttonText: "See Live Demo",
+        buttonIcon: "open_in_new",
+        buttonLink: "#live-demo-1",
+    },
+    {
+        title: "Data Visualization Tool",
+        description: "Created a tool for visualizing complex datasets as part of a university capstone project.",
+        tags: ["D3.js", "Python"],
+        image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBu5joAMRYcgBPY8h3FdcFqKM1YK3Q2ayk9oI6QoPZ2QQvhpWGjcKONz_4RXPHWp7JJtO88lEii4FYDtoH0B2uOZumKfMnqY5LSziobjvbR1nrmDuV1DXf7DKer765ocp_tmE26L7reH88D1W67k-qbqO-brN2B1e57wp5tcdvAaPn9aXOT2hybCBEt_3WBZEIr2-F53SCYoJ4MzlacDHByf_wIXtUsK54MoAYke7K3Xte0VQt6XNKn-X476B2rfgMW-Wzb_n8g9CuV",
+        alt: "Complex data visualization showing interconnected nodes and lines.",
+        buttonText: "See Live Demo",
+        buttonIcon: "open_in_new",
+        buttonLink: "#live-demo-2",
+    },
+];
+---
+<main class="flex flex-1 justify-center py-10 px-4 sm:px-10">
+    <div class="layout-content-container flex flex-col w-full max-w-6xl flex-1 gap-12">
+        
+        <div class="flex flex-col items-center gap-3 p-4 text-center">
+            <p class="text-slate-900 dark:text-[#4a044e] text-4xl font-black leading-tight tracking-[-0.033em]">My Work</p>
+            <p class="text-black dark:text-black text-base font-normal leading-normal max-w-xl">A selection of my recent projects.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 p-4">
+            {projects.map(project => (
+                <div class="flex flex-col gap-4 bg-white dark:bg-[#5f18624d] p-4 rounded-xl border border-slate-200/80 dark:border-slate-[#4a044e] shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all">
+                    
+                    <div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg overflow-hidden" 
+                            data-alt={project.alt} 
+                            style={`background-image: url("${project.image}");`}>
+                    </div>
+                    
+                    <div class="flex flex-col gap-3">
+                        <p class="text-[#4a044e] dark:text-[#4a044e] text-lg font-bold leading-normal">{project.title}</p>
+                        <p class="text-[#4a044e] dark:text-[#4a044e] text-sm font-normal leading-normal">{project.description}</p>
+                        
+                        <div class="flex flex-wrap gap-2">
+                            {project.tags.map(tag => (
+                                <span class="text-[#4a044e] bg-primary/20 text-xs font-semibold px-2.5 py-1 rounded-full">{tag}</span>
+                            ))}
+                        </div>
+                        <div class="flex gap-3 mt-2">
+                        <a 
+                            href={project.buttonLink} 
+                            target="_blank"
+                            class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-lg h-10 px-4 bg-primary text-[#4a044e] text-sm font-bold hover:bg-primary/90 transition-colors"
+                        >
+                            <span class="truncate">{project.buttonText}</span>
+                        </a>
+
+                        <a 
+                            href={project.repoLink} 
+                            target="_blank"
+                            class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-lg h-10 px-4 bg-primary text-[#4a044e] text-sm font-bold hover:bg-primary/90 transition-colors"
+                        >
+                            <span class="truncate">{project.repoText}</span>
+                        </a>
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</main>
